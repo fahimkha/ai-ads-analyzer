@@ -20,7 +20,6 @@ def home():
     </form>
     <p>Upload a CSV with columns: spend, impressions, clicks, ctr, cpc, conversions, cpa, roas</p>
     """
-
 # Analyze uploaded CSV and show results
 @app.post("/analyze", response_class=HTMLResponse)
 async def analyze(file: UploadFile = File(...)):
@@ -69,6 +68,5 @@ async def analyze(file: UploadFile = File(...)):
         <br>
         <a href="/">⬅️ Back to upload page</a>
         """
-
     except Exception as e:
         return f"<p style='color:red'>Error processing file: {e}</p><a href='/'>⬅️ Back</a>"
